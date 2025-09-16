@@ -1,0 +1,79 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+}
+main {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #0c2340;
+}
+
+.slider-container {
+  width: 100%;
+  overflow-x: hidden;
+  display: flex;
+  anchor-name: --slider;
+  position: relative;
+  max-width: auto;
+  margin-inline: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  max-width: calc(50% - 30px);
+  gap: 10px;
+}
+
+.slider-container::-webkit-scrollbar {
+  display: none;
+}
+.slider-container::scroll-button(left) {
+  content: "🠈";
+  position: fixed;
+  position-anchor: --slider;
+  position-area: left center;
+  transform: translateX(50%);
+}
+.slider-container::scroll-button(right) {
+  content: "🠊";
+  position: fixed;
+  position-anchor: --slider;
+  position-area: right center;
+  transform: translateX(-50%);
+}
+.slider-container li {
+  list-style-type: none;
+  background: #b3b3b3;
+  flex: 0 0 300px;
+  height: 300px;
+  scroll-snap-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+  border-radius: 5px;
+}
+.slider-container::scroll-button(*):disabled {
+  opacity: 0.5;
+  cursor: unset;
+}
+.slider-container::scroll-button(*) {
+  border: 0;
+  font-size: 2rem;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  padding: 10px 17px 10px 17px;
+  background-color: #76abdf;
+  /* border: 3px solid #1ca9c9; */
+  border-radius: 999px;
+  z-index: 100;
+}
+
+@media screen and (max-width: 720px) {
+  .slider-container {
+    max-width: 300px;
+  }
+}
